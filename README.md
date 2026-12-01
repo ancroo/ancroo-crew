@@ -133,6 +133,8 @@ A finished messenger integration, more humans with rights of their own, employee
 
 AGPLv3, see `LICENSE`. If you run a modified version as a service for others, you have to offer its source code to the users of that service.
 
+Private project, not part of any commercial offering; provided free of charge and as is, without warranty or support commitment.
+
 ## Name and logo
 
 The name Ancroo and the anchor logo (`app/static/icons/`) are not covered by the license of the code and remain the property of the author.
