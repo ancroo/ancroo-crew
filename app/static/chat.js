@@ -121,14 +121,19 @@ function listen(on) {
 
 function dictate() {
   const recognition = new Recognition();
-  recognition.lang = document.documentElement.lang;
+  // The speech services want a region: Edge answers a bare "de" with "network", "de-DE" works.
+  const lang = document.documentElement.lang;
+  recognition.lang = lang.includes("-") ? lang : ({de: "de-DE", en: "en-US"}[lang] || lang);
   recognition.interimResults = true;
   const before = field.value.trim() ? field.value.trimEnd() + " " : "";
   recognition.addEventListener("result", e => {
     field.value = before + Array.from(e.results, result => result[0].transcript).join("");
   });
+  // Only a missing microphone points to the permission; "network" and the rest mean the browser's service refused.
   recognition.addEventListener("error", e => {
-    if (!["no-speech", "aborted"].includes(e.error)) { field.value = before; field.placeholder = say("dictate_failed"); }
+    if (["no-speech", "aborted"].includes(e.error)) return;
+    field.value = before;
+    field.placeholder = say(["not-allowed", "audio-capture"].includes(e.error) ? "dictate_denied" : "dictate_failed");
   });
   recognition.addEventListener("end", () => { listening = null; listen(false); });
   recognition.start();
